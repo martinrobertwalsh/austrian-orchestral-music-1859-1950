@@ -1,0 +1,6 @@
+import React from 'react';
+export const HomeColumns: React.FC<{onOpenFeatured:()=>void;onOpenArchive:()=>void;onOpenToFollow:()=>void}> = ({onOpenFeatured,onOpenArchive,onOpenToFollow}) => <section aria-label="Home Overview" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10"><div className="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8">{[
+ {title:'Featured Post',text:'Our first featured Austrian composer will be introduced here.',action:onOpenFeatured},
+ {title:'Archive',text:'Explore complete orchestral works, their composers and surviving scores.',action:onOpenArchive},
+ {title:'Samples',text:'Discover opening extracts and works for consideration.',action:onOpenToFollow}
+].map(item=><button key={item.title} type="button" onClick={item.action} className="group flex flex-col text-left bg-white border border-stone-200/90 hover:border-amber-900/50 rounded-xl p-5 sm:p-6 shadow-[0_14px_32px_-6px_rgba(28,25,23,0.22),0_4px_12px_-2px_rgba(28,25,23,0.12)] transition-colors cursor-pointer min-h-64"><h2 className="w-full font-serif text-2xl font-bold text-stone-900 border-b border-stone-200 pb-3 mb-5">{item.title}</h2><p className="font-serif text-lg text-stone-600 leading-relaxed">{item.text}</p><span className="mt-auto pt-6 font-serif text-sm font-semibold text-amber-900">Explore →</span></button>)}</div></section>;

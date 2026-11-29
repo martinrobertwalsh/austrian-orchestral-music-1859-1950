@@ -70,7 +70,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <img
             src={`${import.meta.env.BASE_URL}musikverein-banner.png`}
             alt="Wiener Musikverein — concert hall interior"
-            className="w-full h-full object-cover object-center filter grayscale brightness-105 contrast-105"
+            className="w-full h-full object-cover object-[50%_58%] filter grayscale brightness-105 contrast-105"
             referrerPolicy="no-referrer"
           />
           {/* Subtle scrim to preserve text legibility without hiding the bright hall */}

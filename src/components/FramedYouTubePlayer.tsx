@@ -11,13 +11,24 @@ import {
 } from 'lucide-react';
 import { YouTubeWorkPlayerController } from '../utils/youtubePlayer';
 
+export interface PlayerTitleCard {
+  portraitSrc: string;
+  portraitAlt: string;
+  kicker?: string;
+  composerName: string;
+  dates: string;
+  workTitle: string;
+  workSubtitle?: string;
+  footerText?: string;
+}
+
 interface FramedYouTubePlayerProps {
   player: YouTubeWorkPlayerController;
   iframeId: string;
   title: string;
   caption: React.ReactNode;
   className?: string;
-  aspectClassName?: string;
+  titleCard?: PlayerTitleCard;
 }
 
 // Exact bounding boxes around the composer portrait inside each 16:9 YouTube thumbnail
@@ -43,7 +54,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   title,
   caption,
   className = 'max-w-md mx-auto mt-4',
-  aspectClassName = 'aspect-video',
+  titleCard,
 }) => {
   const [thumbQuality, setThumbQuality] = useState<'maxresdefault' | 'hqdefault'>('maxresdefault');
 
@@ -52,21 +63,67 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   }, [player.videoId]);
 
   const thumbnailUrl = `https://i.ytimg.com/vi/${player.videoId}/${thumbQuality}.jpg`;
-  const startOffset = player.startOffset || 0;
   const effectiveDuration = player.duration > 0 ? player.duration : 0;
   const clampedCurrent = effectiveDuration > 0
-    ? Math.max(startOffset, Math.min(player.currentTime, effectiveDuration))
-    : Math.max(startOffset, player.currentTime);
-  const displayCurrent = Math.max(0, clampedCurrent - startOffset);
-  const displayDuration = effectiveDuration > startOffset ? effectiveDuration - startOffset : 0;
+    ? Math.min(player.currentTime, effectiveDuration)
+    : player.currentTime;
 
   const portraitFrameClasses = THUMBNAIL_PORTRAIT_CLASSES[player.videoId];
 
+  const renderTitleCard = () => {
+    if (!titleCard) return null;
+    return (
+      <div className="relative w-full h-full bg-[#190F0C] select-none overflow-hidden">
+        {/* Fine Gold Inset Border */}
+        <div className="absolute inset-[4.5%] border border-[#8A6D42]/75 flex items-center px-[4.5%] py-[4%] gap-[4%]">
+          {/* Left Composer Portrait */}
+          <div className="h-[82%] aspect-[3/4] shrink-0 border-2 border-[#765B37] bg-stone-900 overflow-hidden shadow-md">
+            <img
+              src={titleCard.portraitSrc}
+              alt={titleCard.portraitAlt}
+              className="w-full h-full object-cover object-top"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+
+          {/* Right Moderately Enlarged Gold Typography */}
+          <div className="flex-1 min-w-0 flex flex-col items-center justify-center text-center font-serif">
+            {titleCard.kicker && (
+              <span className="text-[8.5px] sm:text-[10px] tracking-[0.16em] uppercase text-[#DEC182]/90 leading-none mb-1.5 sm:mb-2">
+                {titleCard.kicker}
+              </span>
+            )}
+            <div className="text-[15px] sm:text-[19px] font-semibold text-[#EAD093] leading-[1.15] tracking-tight">
+              {titleCard.composerName}
+            </div>
+            <div className="text-[11px] sm:text-[13px] text-[#DEC182] leading-tight mt-0.5">
+              {titleCard.dates}
+            </div>
+            <div className="text-[14px] sm:text-[17.5px] font-semibold text-[#EAD093] leading-[1.15] mt-1.5 sm:mt-2">
+              {titleCard.workTitle}
+            </div>
+            {titleCard.workSubtitle && (
+              <div className="text-[11px] sm:text-[13.5px] text-[#DEC182] leading-tight mt-0.5">
+                {titleCard.workSubtitle}
+              </div>
+            )}
+            <div className="w-10 sm:w-14 h-px bg-[#8A6D42]/80 my-1.5 sm:my-2" />
+            {titleCard.footerText && (
+              <div className="text-[9px] sm:text-[11px] text-[#DEC182]/90 leading-none">
+                {titleCard.footerText}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <div id={`${iframeId}-container`} className={`${className} scroll-mt-20`}>
+    <div className={className}>
       <div className="bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]">
-        {/* Video Viewport */}
-        <div className={`relative w-full ${aspectClassName} overflow-hidden rounded bg-stone-950 select-none`}>
+        {/* 16:9 Video Viewport */}
+        <div className="relative w-full aspect-video overflow-hidden rounded bg-stone-950 select-none">
           <iframe
             ref={player.iframeRef}
             id={iframeId}
@@ -79,52 +136,60 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
             className="absolute left-0 -top-[72px] w-full h-[calc(100%+144px)] border-0 pointer-events-none"
           />
 
-          {/* Transparent click-shield while playing so pausing immediately engages our clean cover */}
+          {/* Transparent click-shield (or crisp custom dark-brown title card) while playing */}
           {!player.isCoverVisible && (
             <button
               type="button"
               onClick={player.togglePlay}
-              className="absolute inset-0 z-10 w-full h-full cursor-pointer bg-transparent focus-visible:outline-none"
+              className="absolute inset-0 z-10 w-full h-full cursor-pointer bg-transparent focus-visible:outline-none text-left"
               title="Click to pause"
               aria-label={`Pause ${title}`}
-            />
+            >
+              {renderTitleCard()}
+            </button>
           )}
 
-          {/* Clean Archival Thumbnail Cover whenever unstarted or paused — completely hides YouTube's "More videos" overlay */}
+          {/* Clean Archival Cover whenever unstarted or paused — completely hides YouTube's "More videos" overlay */}
           {player.isCoverVisible && (
             <button
               type="button"
               onClick={player.togglePlay}
-              className="absolute inset-0 z-20 w-full h-full cursor-pointer group overflow-hidden bg-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700"
-              title={displayCurrent > 1 ? `Resume ${title}` : `Play ${title}`}
-              aria-label={displayCurrent > 1 ? `Resume ${title}` : `Play ${title}`}
+              className="absolute inset-0 z-20 w-full h-full cursor-pointer group overflow-hidden bg-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 text-left"
+              title={player.currentTime > 1 ? `Resume ${title}` : `Play ${title}`}
+              aria-label={player.currentTime > 1 ? `Resume ${title}` : `Play ${title}`}
             >
-              <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-[1.01]">
-                <img
-                  src={thumbnailUrl}
-                  alt={title}
-                  onLoad={(e) => {
-                    if (thumbQuality === 'maxresdefault' && e.currentTarget.naturalWidth <= 120) {
-                      setThumbQuality('hqdefault');
-                    }
-                  }}
-                  onError={() => {
-                    if (thumbQuality === 'maxresdefault') {
-                      setThumbQuality('hqdefault');
-                    }
-                  }}
-                  className="w-full h-full object-cover object-center"
-                  referrerPolicy="no-referrer"
-                />
-
-                {/* Brown Frame Around the Composer Portrait Inside the Thumbnail */}
-                {portraitFrameClasses && (
-                  <div
-                    aria-hidden="true"
-                    className={`absolute pointer-events-none border-[2.5px] sm:border-[3px] border-[#765B37] shadow-[0_0_0_1px_rgba(21,11,9,0.75)] ${portraitFrameClasses}`}
+              {titleCard ? (
+                <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-[1.01]">
+                  {renderTitleCard()}
+                </div>
+              ) : (
+                <div className="relative w-full h-full transition-transform duration-300 group-hover:scale-[1.01]">
+                  <img
+                    src={thumbnailUrl}
+                    alt={title}
+                    onLoad={(e) => {
+                      if (thumbQuality === 'maxresdefault' && e.currentTarget.naturalWidth <= 120) {
+                        setThumbQuality('hqdefault');
+                      }
+                    }}
+                    onError={() => {
+                      if (thumbQuality === 'maxresdefault') {
+                        setThumbQuality('hqdefault');
+                      }
+                    }}
+                    className="w-full h-full object-cover object-center"
+                    referrerPolicy="no-referrer"
                   />
-                )}
-              </div>
+
+                  {/* Brown Frame Around the Composer Portrait Inside the Thumbnail */}
+                  {portraitFrameClasses && (
+                    <div
+                      aria-hidden="true"
+                      className={`absolute pointer-events-none border-[2.5px] sm:border-[3px] border-[#765B37] shadow-[0_0_0_1px_rgba(21,11,9,0.75)] ${portraitFrameClasses}`}
+                    />
+                  )}
+                </div>
+              )}
 
               <div className="absolute inset-0 bg-stone-950/20 group-hover:bg-stone-950/30 transition-colors flex items-center justify-center">
                 <span className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#2A2621]/90 group-hover:bg-[#765B37] border-2 border-[#FAF8F5]/90 text-[#FAF8F5] shadow-lg flex items-center justify-center transition-all duration-200 group-hover:scale-105">
@@ -136,9 +201,9 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
                 </span>
               </div>
 
-              {displayCurrent > 1 && !player.isBuffering && (
+              {player.currentTime > 1 && !player.isBuffering && (
                 <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-stone-950/85 border border-stone-700/70 font-mono text-[11px] tabular-nums text-stone-100 shadow-xs">
-                  Paused · {formatTime(displayCurrent)}
+                  Paused · {formatTime(clampedCurrent)}
                 </span>
               )}
             </button>
@@ -185,11 +250,11 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           {/* Interactive Timeline Scrubber */}
           <input
             type="range"
-            min={startOffset}
-            max={effectiveDuration > startOffset ? effectiveDuration : startOffset + 100}
+            min={0}
+            max={effectiveDuration > 0 ? effectiveDuration : 100}
             step={0.5}
-            value={effectiveDuration > startOffset ? clampedCurrent : startOffset}
-            disabled={effectiveDuration <= startOffset}
+            value={effectiveDuration > 0 ? clampedCurrent : 0}
+            disabled={effectiveDuration <= 0}
             onChange={(e) => player.seekDirectTo(parseFloat(e.target.value))}
             className="flex-1 min-w-0 h-1.5 accent-[#765B37] bg-stone-300 rounded-lg cursor-pointer disabled:opacity-50"
             aria-label={`Timeline scrubber for ${title}`}
@@ -197,11 +262,11 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
 
           {/* Tabular Time Display */}
           <span className="font-mono text-[11px] tabular-nums text-stone-700 shrink-0 whitespace-nowrap">
-            <span className="text-amber-950 font-semibold">{formatTime(displayCurrent)}</span>
-            {displayDuration > 0 && (
+            <span className="text-amber-950 font-semibold">{formatTime(clampedCurrent)}</span>
+            {effectiveDuration > 0 && (
               <>
                 <span className="text-stone-400 mx-0.5">/</span>
-                <span>{formatTime(displayDuration)}</span>
+                <span>{formatTime(effectiveDuration)}</span>
               </>
             )}
           </span>

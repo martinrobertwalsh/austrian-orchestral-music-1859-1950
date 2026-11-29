@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import React from 'react';
 import { ARCHIVE_ARTICLES } from './ArchiveTab';
 import { TO_FOLLOW_ARTICLES } from './ToFollowTab';
+import { TopNav } from './TopNav';
 
 interface HeroSectionProps {
   activeTab: 'home' | 'welcome' | 'to-follow' | 'archive' | 'contact';
@@ -22,48 +22,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 }) => {
   const toFollowTotal = TO_FOLLOW_ARTICLES.length;
   const archiveTotal = ARCHIVE_ARTICLES.length;
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-
-  const isMenuTabActive =
-    activeTab === 'archive' || activeTab === 'to-follow' || activeTab === 'contact';
-
-  useEffect(() => {
-    if (!isMenuOpen) return;
-
-    const handlePointerDown = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsMenuOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setIsMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isMenuOpen]);
-
-  const handleMenuTabSelect = (tab: 'archive' | 'to-follow' | 'contact') => {
-    setIsMenuOpen(false);
-    onTabChange(tab);
-  };
-
-  const handleMenuWelcome = () => {
-    setIsMenuOpen(false);
-    onOpenWelcome();
-  };
 
   return (
     <>
-      {/* Wiener Musikverein, Boston Historic Hero Photo (1011:300 panoramic matching original Queen's Hall framing) */}
+      {/* Wiener Musikverein Historic Hero Photo */}
       <section className="relative w-full aspect-[1011/300] min-h-[260px] max-h-[440px] flex items-center justify-center overflow-hidden bg-[#141210]">
         {/* Background Wiener Musikverein Photo */}
         <div className="absolute inset-0">
@@ -73,16 +35,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             className="w-full h-full object-cover object-[50%_58%] filter grayscale brightness-105 contrast-105"
             referrerPolicy="no-referrer"
           />
-          {/* Subtle scrim to preserve text legibility without hiding the bright hall */}
-          <div className="absolute inset-0 bg-gradient-to-b from-stone-950/20 via-stone-950/10 to-stone-950/30" />
+          {/* Subtle scrim to keep the façade clear while preserving title legibility */}
+          <div className="absolute inset-0 bg-gradient-to-b from-stone-950/30 via-stone-950/25 to-stone-950/40" />
         </div>
 
-        {/* Top-Left U.S.A. Flag */}
+        {/* Top-Left German Flag */}
         <div
           className="absolute top-2.5 left-4 sm:top-4 sm:left-6 z-20 select-none"
           title="Austria"
         >
-          <svg viewBox="0 0 3 2" className="w-11 sm:w-14 md:w-16 h-auto rounded-[2px] ring-1 ring-white/30 shadow-md block" role="img" aria-label="Flag of Austria"><rect width="3" height="2" fill="#ED2939"/><rect y="0.666667" width="3" height="0.666667" fill="white"/></svg>
+          <svg
+            viewBox="0 0 5 3"
+            className="w-11 sm:w-14 md:w-16 h-auto rounded-[2px] ring-1 ring-white/30 shadow-md block"
+            role="img"
+            aria-label="Flag of Austria"
+          >
+            <rect width="5" height="1" y="0" fill="#ED2939" />
+            <rect width="5" height="1" y="1" fill="#FFFFFF" />
+            <rect width="5" height="1" y="2" fill="#ED2939" />
+          </svg>
         </div>
 
         {/* Top-Right Wiener Musikverein Lettering */}
@@ -90,7 +61,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <span className="font-serif text-xs sm:text-sm md:text-base font-bold tracking-widest text-amber-200 uppercase block drop-shadow-md">
             Wiener Musikverein
           </span>
-          <span className="font-mono text-[10px] sm:text-xs text-stone-200 tracking-wider block drop-shadow-sm mt-0.5">
+          <span className="font-mono text-[10px] sm:text-xs text-stone-300 tracking-wider block drop-shadow-sm mt-0.5">
             Vienna
           </span>
         </div>
@@ -102,7 +73,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
 
           <h2 className="font-serif text-lg sm:text-2xl md:text-3xl lg:text-3xl text-amber-300 font-normal italic tracking-wide drop-shadow-lg">
-            Orchestral Music in Austria 1859–1950
+            Orchestral Music in <strong className="font-bold">Austria</strong> 1859–1950
           </h2>
 
           {/* Arrival Notification Popup just under the subtitle */}
@@ -129,142 +100,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </section>
 
-      {/* Buttons Directly Under Image: HOME · MENU (WELCOME, ARCHIVE, FORTHCOMING, CONTACT) - Sticky at top of page while scrolling */}
-      <nav className="w-full bg-[#FAF8F5]/95 backdrop-blur-md border-y border-stone-300 py-2 sm:py-2.5 px-4 sticky top-0 z-50 shadow-md">
-        <div className="relative max-w-4xl mx-auto flex items-center justify-center gap-3 sm:gap-5">
-          <button
-            onClick={() => {
-              setIsMenuOpen(false);
-              onTabChange('home');
-            }}
-            className={`min-h-[32px] px-6 sm:px-8 py-1 rounded font-serif text-sm sm:text-base leading-tight font-bold tracking-widest uppercase transition-all cursor-pointer ${
-              activeTab === 'home'
-                ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_7px_16px_-2px_rgba(28,25,23,0.52),0_3px_8px_-1px_rgba(28,25,23,0.34)] border border-stone-900 ring-1 ring-stone-900/30'
-                : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_6px_14px_-2px_rgba(28,25,23,0.40),0_3px_6px_-1px_rgba(28,25,23,0.26)] hover:shadow-[0_8px_18px_-2px_rgba(28,25,23,0.48),0_4px_8px_-1px_rgba(28,25,23,0.32)]'
-            }`}
-          >
-            HOME
-          </button>
-
-          <div ref={menuRef}>
-            <button
-              type="button"
-              onClick={() => setIsMenuOpen((open) => !open)}
-              aria-expanded={isMenuOpen}
-              aria-haspopup="menu"
-              className={`min-h-[32px] px-6 sm:px-8 py-1 rounded font-serif text-sm sm:text-base leading-tight font-bold tracking-widest uppercase transition-all cursor-pointer inline-flex items-center gap-2 ${
-                isMenuOpen || isMenuTabActive
-                  ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_7px_16px_-2px_rgba(28,25,23,0.52),0_3px_8px_-1px_rgba(28,25,23,0.34)] border border-stone-900 ring-1 ring-stone-900/30'
-                  : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_6px_14px_-2px_rgba(28,25,23,0.40),0_3px_6px_-1px_rgba(28,25,23,0.26)] hover:shadow-[0_8px_18px_-2px_rgba(28,25,23,0.48),0_4px_8px_-1px_rgba(28,25,23,0.32)]'
-              }`}
-            >
-              {isMenuOpen ? (
-                <X className="w-4 h-4 shrink-0" aria-hidden="true" />
-              ) : (
-                <Menu className="w-4 h-4 shrink-0" aria-hidden="true" />
-              )}
-              <span>MENU</span>
-            </button>
-
-            {isMenuOpen && (
-              <div
-                role="menu"
-                aria-label="Site sections"
-                className="absolute left-1/2 -translate-x-1/2 top-full mt-4 z-50 w-max min-w-[285px] sm:min-w-[325px] max-w-[calc(100vw-2rem)] bg-[#FAF8F5] border border-stone-300 rounded-lg p-3.5 shadow-[0_16px_34px_-6px_rgba(28,25,23,0.34),0_6px_14px_-2px_rgba(28,25,23,0.2)] flex flex-col gap-2.5"
-              >
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={handleMenuWelcome}
-                  className="w-full min-h-[42px] px-4 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]"
-                >
-                  WELCOME
-                </button>
-
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => handleMenuTabSelect('archive')}
-                  className={`group relative w-full min-h-[42px] pl-4 pr-8 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left whitespace-nowrap ${
-                    activeTab === 'archive'
-                      ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_5px_12px_-2px_rgba(28,25,23,0.45)] border border-stone-900'
-                      : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]'
-                  }`}
-                >
-                  <span>
-                    ARCHIVE{' '}
-                    <span
-                      className={`normal-case font-normal tracking-normal transition-colors ${
-                        activeTab === 'archive'
-                          ? 'text-stone-300 group-hover:text-amber-300'
-                          : 'text-stone-500 group-hover:text-amber-800'
-                      }`}
-                    >
-                      – complete works
-                    </span>
-                  </span>
-                  <span
-                    className={`absolute bottom-1.5 right-2.5 text-xs sm:text-sm font-mono font-bold leading-none pointer-events-none transition-colors ${
-                      activeTab === 'archive'
-                        ? 'text-amber-400 group-hover:text-amber-300'
-                        : 'text-amber-900 group-hover:text-amber-800'
-                    }`}
-                  >
-                    {archiveTotal}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => handleMenuTabSelect('to-follow')}
-                  className={`group relative w-full min-h-[42px] pl-4 pr-8 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left whitespace-nowrap ${
-                    activeTab === 'to-follow'
-                      ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_5px_12px_-2px_rgba(28,25,23,0.45)] border border-stone-900'
-                      : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]'
-                  }`}
-                >
-                  <span>
-                    SAMPLES{' '}
-                    <span
-                      className={`normal-case font-normal tracking-normal transition-colors ${
-                        activeTab === 'to-follow'
-                          ? 'text-stone-300 group-hover:text-amber-300'
-                          : 'text-stone-500 group-hover:text-amber-800'
-                      }`}
-                    >
-                      &ndash; for consideration
-                    </span>
-                  </span>
-                  <span
-                    className={`absolute bottom-1.5 right-2.5 text-xs sm:text-sm font-mono font-bold leading-none pointer-events-none transition-colors ${
-                      activeTab === 'to-follow'
-                        ? 'text-amber-400 group-hover:text-amber-300'
-                        : 'text-amber-900 group-hover:text-amber-800'
-                    }`}
-                  >
-                    {toFollowTotal}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => handleMenuTabSelect('contact')}
-                  className={`w-full min-h-[42px] px-4 py-2.5 rounded font-serif text-sm sm:text-base font-bold tracking-widest uppercase transition-colors cursor-pointer text-left ${
-                    activeTab === 'contact'
-                      ? 'bg-stone-900 text-stone-50 hover:text-amber-300 shadow-[0_5px_12px_-2px_rgba(28,25,23,0.45)] border border-stone-900'
-                      : 'bg-white text-stone-700 hover:text-amber-800 border border-stone-300 shadow-[0_4px_10px_-2px_rgba(28,25,23,0.28)]'
-                  }`}
-                >
-                  CONTACT
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      </nav>
+      {/* Sticky Top Navigation Bar: HOME + MENU dropdown */}
+      <TopNav
+        activeTab={activeTab}
+        onTabChange={onTabChange}
+        onOpenWelcome={onOpenWelcome}
+        archiveTotal={archiveTotal}
+        toFollowTotal={toFollowTotal}
+      />
     </>
   );
 };
-

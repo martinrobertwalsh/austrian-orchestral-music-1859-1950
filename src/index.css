@@ -63,6 +63,28 @@ q {
   background: rgba(120, 53, 15, 0.35);
 }
 
+/* Always-visible archival scrollbar for A–Z composer index popup */
+.alpha-index-scroll {
+  scrollbar-width: auto;
+  scrollbar-color: #8C6F47 #EDE8DF;
+  scrollbar-gutter: stable;
+}
+.alpha-index-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.alpha-index-scroll::-webkit-scrollbar-track {
+  background: #EDE8DF;
+  border-left: 1px solid #DCD4C6;
+}
+.alpha-index-scroll::-webkit-scrollbar-thumb {
+  background: #9B7F57;
+  border-radius: 9999px;
+  border: 2px solid #EDE8DF;
+}
+.alpha-index-scroll::-webkit-scrollbar-thumb:hover {
+  background: #765B37;
+}
+
 /* Smooth fade-in for all archival pop-ups */
 @keyframes popupOverlayFadeIn {
   from {
@@ -96,3 +118,4 @@ q {
     animation: none;
   }
 }
+

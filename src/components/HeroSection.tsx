@@ -68,7 +68,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Background Wiener Musikverein Photo */}
         <div className="absolute inset-0">
           <img
-            src={`${import.meta.env.BASE_URL}musikverein-banner.png`}
+            src={`${import.meta.env.BASE_URL}musikverein-banner.webp`}
             alt="Wiener Musikverein — concert hall interior"
             className="w-full h-full object-cover object-[50%_58%] filter grayscale brightness-105 contrast-105"
             referrerPolicy="no-referrer"
@@ -267,3 +267,4 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     </>
   );
 };
+

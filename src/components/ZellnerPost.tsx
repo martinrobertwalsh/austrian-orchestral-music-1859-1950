@@ -6,7 +6,7 @@ import {ScoreSnippetTrigger} from './ScoreSnippetTrigger';
 import {FramedYouTubePlayer} from './FramedYouTubePlayer';
 import {useYouTubeWorkPlayer} from '../utils/youtubePlayer';
 
-const portrait = `${import.meta.env.BASE_URL}assets/zellner-portrait.png`;
+const portrait = `${import.meta.env.BASE_URL}assets/zellner-portrait.webp`;
 const snippet = `${import.meta.env.BASE_URL}assets/zellner-symphony-snippet.jpg`;
 export function ZellnerPost({onBack}:{onBack:()=>void}) {
  const player = useYouTubeWorkPlayer('rHM03DlYh9s');
@@ -27,6 +27,7 @@ export function ZellnerPost({onBack}:{onBack:()=>void}) {
  {portraitOpen&&<div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4" onClick={()=>setPortraitOpen(false)}><div role="dialog" aria-modal="true" aria-label="Julius Zellner portrait" className="relative bg-white border-2 border-[#765B37] rounded-lg p-4 max-w-xl" onClick={event=>event.stopPropagation()}><button autoFocus type="button" onClick={()=>setPortraitOpen(false)} aria-label="Close portrait" className="absolute right-3 top-3 bg-white rounded p-1 cursor-pointer"><X className="w-5 h-5"/></button><img src={portrait} alt="Enlarged portrait of Julius Zellner" className="max-h-[80vh] w-auto object-contain"/></div></div>}
  </div></article>;
 }
+
 
 
 

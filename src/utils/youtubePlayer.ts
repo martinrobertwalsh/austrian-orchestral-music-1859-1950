@@ -43,7 +43,7 @@ function createRefreshToken(): string {
 type PendingPlayerAction =
   | { type: 'play'; seconds: number }
   | { type: 'playFromStart' }
-  | { type: 'seekWithFade'; seconds: number }
+  | { type: 'seekWithFade'; seconds: number; fadeDurationMs?: number }
   | { type: 'seekDirect'; seconds: number; shouldPlay: boolean };
 
 export interface YouTubeWorkPlayerController {
@@ -63,7 +63,7 @@ export interface YouTubeWorkPlayerController {
   pause: () => void;
   togglePlay: () => void;
   seekDirectTo: (seconds: number) => void;
-  seekWithFade: (seconds: number) => void;
+  seekWithFade: (seconds: number, fadeDurationMs?: number) => void;
   playFromStart: () => void;
   setUserVolume: (volumePercent: number) => void;
   toggleMute: () => void;
@@ -278,7 +278,7 @@ export function useYouTubeWorkPlayer(
         } else {
           postCommand('loadVideoById', [videoId, clamped]);
         }
-        startFadeIn();
+        startFadeIn(action.fadeDurationMs);
         scheduleAutoplayFallback(clamped, true);
       } else if (action.type === 'playFromStart') {
         const startAt = startOffsetRef.current;
@@ -706,7 +706,7 @@ export function useYouTubeWorkPlayer(
   );
 
   const seekWithFade = useCallback(
-    (seconds: number) => {
+    (seconds: number, fadeDurationMs = 2200) => {
       const maxDur = durationRef.current > 0 ? durationRef.current : Infinity;
       const clamped = Math.max(startOffsetRef.current, Math.min(maxDur, seconds));
       pauseOtherAudios(iframeRef.current);
@@ -719,7 +719,7 @@ export function useYouTubeWorkPlayer(
       setCurrentTime(clamped);
       setIsBuffering(true);
 
-      const action: PendingPlayerAction = { type: 'seekWithFade', seconds: clamped };
+      const action: PendingPlayerAction = { type: 'seekWithFade', seconds: clamped, fadeDurationMs };
 
       if (isReadyRef.current) {
         executeReadyAction(action);

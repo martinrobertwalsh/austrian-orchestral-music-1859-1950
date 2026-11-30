@@ -16,12 +16,12 @@ export default function App(){
  const [showArrival,setShowArrival]=useState(true);
  const [arrivalFading,setArrivalFading]=useState(false);
  useEffect(()=>{const fade=window.setTimeout(()=>setArrivalFading(true),2000);const hide=window.setTimeout(()=>setShowArrival(false),5050);return()=>{clearTimeout(fade);clearTimeout(hide);};},[]);
- const change=(tab:Tab)=>{if(tab==='contact'){setContact(true);return;}if(tab==='welcome'){setWelcome(true);return;}setActiveTab(tab);setFeatured(false);window.scrollTo({top:tab==='home'?0:Math.min(window.innerWidth*300/1011,440),behavior:'smooth'});};
+ const change=(tab:Tab)=>{if(tab==='contact'){setContact(true);return;}if(tab==='welcome'){setWelcome(true);return;}setActiveTab(tab);setFeatured(false);window.scrollTo({top:tab==='home'?0:(document.getElementById('site-hero')?.offsetHeight ?? 0),behavior:'smooth'});};
  useEffect(()=>{trackPage(activeTab==='home'?'/':'/'+activeTab,activeTab+' — Austrian Forgotten Composers');},[activeTab]);
  return <div className="w-full min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col selection:bg-amber-200 selection:text-stone-900">
  <HeroSection activeTab={activeTab} onTabChange={change} onOpenWelcome={()=>setWelcome(true)} showArrivalPopup={showArrival} isArrivalFading={arrivalFading} onDismissArrival={()=>setShowArrival(false)}/>
  <main className="flex-1">
- {activeTab==='home'&&!featured&&<HomeColumns onOpenFeatured={()=>{setFeatured(true);window.scrollTo({top:340,behavior:'smooth'});}} onOpenArchive={()=>change('archive')} onOpenToFollow={()=>change('to-follow')}/>}
+ {activeTab==='home'&&!featured&&<HomeColumns onOpenFeatured={()=>{setFeatured(true);window.scrollTo({top:document.getElementById('site-hero')?.offsetHeight ?? 0,behavior:'smooth'});}} onOpenArchive={()=>change('archive')} onOpenToFollow={()=>change('to-follow')}/>}
  {activeTab==='home'&&featured&&<ZellnerPost onBack={()=>setFeatured(false)}/>}
  {activeTab==='archive'&&<ArchiveTab/>}{activeTab==='to-follow'&&<ToFollowTab/>}
  

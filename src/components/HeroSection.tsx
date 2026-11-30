@@ -26,16 +26,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <>
       <section id="site-hero" className="relative w-full">
-        <h1 className="sr-only">Forgotten Composers</h1>
-        <p className="sr-only">Orchestral Music in Austria 1859–1950</p>
         <img
-          src={`${import.meta.env.BASE_URL}MS-banner.png`}
+          src={`${import.meta.env.BASE_URL}MS-banner-gold-frame.png`}
           alt=""
           width="2170"
-          height="425"
+          height="350"
           className="block h-auto w-full"
           fetchPriority="high"
         />
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-[0.65vw] text-center font-serif [background:radial-gradient(ellipse_at_center,rgba(248,230,201,0.96)_0%,rgba(248,230,201,0.86)_34%,transparent_70%)]">
+          <h1 className="text-[clamp(1rem,5vw,7rem)] font-bold leading-none text-[#171310]">
+            Forgotten Composers
+          </h1>
+          <p className="text-[clamp(0.65rem,2.6vw,3.5rem)] leading-none italic text-[#4C2919]">
+            Orchestral Music in <strong>Austria</strong> 1859–1950
+          </p>
+        </div>
         {showArrivalPopup && (
           <div
             className={`pointer-events-none absolute inset-x-0 top-[calc(100%+3.5rem)] z-[60] flex justify-center px-4 transition-all duration-[3000ms] ease-out ${

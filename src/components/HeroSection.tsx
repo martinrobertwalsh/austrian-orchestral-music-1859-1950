@@ -25,14 +25,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   return (
     <>
-      <section id="site-hero" className="relative w-full aspect-[2170/350] bg-[#FAF8F5]">
-        <svg aria-label="Austria flag" viewBox="0 0 2170 350" className="absolute inset-0 w-full h-full pointer-events-none" style={{filter:'drop-shadow(3px 5px 4px rgba(35,25,15,.4))'}}><defs><clipPath id="original-corner-flag"><path d="M9 9 H310 C330 4 340 11 340 25 C340 42 328 46 322 36 C322 29 328 24 323 23 C302 22 298 45 286 62 C274 77 253 82 235 88 C214 95 216 116 203 139 C190 164 172 162 153 165 C131 171 116 193 107 216 C99 238 97 248 78 255 C55 263 47 275 33 290 C24 302 16 306 10 319 Z"/></clipPath></defs><image href={import.meta.env.BASE_URL+'corner-flag.webp'} width="360" height="350" clipPath="url(#original-corner-flag)"/></svg>
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-[0.65vw] text-center font-serif">
-          <h1 className="text-[clamp(1rem,5vw,7rem)] font-bold leading-none text-[#171310]">
+      <section id="site-hero" className="relative w-full aspect-[2170/350] min-h-[6.5rem] sm:min-h-0 bg-[#FAF8F5]">
+        <img src={import.meta.env.BASE_URL+'header-flag.webp'} alt="Austria flag" width="450" height="300" className="absolute left-[0.7%] top-[4.3%] w-[22.22%] h-auto max-h-[91.8%] object-contain object-left-top pointer-events-none" style={{filter:'drop-shadow(4px 5px 4px rgba(35,25,15,.22))'}}/>
+        <div className="pointer-events-none absolute inset-y-0 left-[24.3%] right-[0.7%] text-center" style={{fontFamily:'Georgia,serif'}}>
+          <h1 className="absolute inset-x-0 top-[22.4%] h-[38.8%] flex items-center justify-center text-[clamp(1rem,4.72vw,7rem)] font-bold leading-none text-[#171310] whitespace-nowrap">
             Forgotten Composers
           </h1>
-          <p className="text-[clamp(0.65rem,2.6vw,3.5rem)] leading-none italic text-[#4C2919]">
-            Orchestral Music in <strong>Austria</strong> 1859–1950
+          <p className="absolute inset-x-0 top-[68.1%] h-[24.6%] flex items-center justify-center text-[clamp(0.65rem,2.64vw,3.5rem)] leading-none italic text-[#4C2919]">
+            Orchestral Music in Austria 1859–1950
           </p>
         </div>
         {showArrivalPopup && (

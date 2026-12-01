@@ -10,7 +10,7 @@ import {useYouTubeWorkPlayer} from '../utils/youtubePlayer';
 const portrait = `${import.meta.env.BASE_URL}assets/zellner-portrait.webp`;
 const snippet = `${import.meta.env.BASE_URL}assets/zellner-symphony-snippet.jpg`;
 export function ZellnerPost({onBack}:{onBack:()=>void}) {
- const player = useYouTubeWorkPlayer('nTe3jETcXpE');
+ const player = useYouTubeWorkPlayer('-8GiJ-LeKE0');
  const [portraitOpen,setPortraitOpen] = useState(false);
  useEffect(()=>{if(!portraitOpen)return;const close=(event:KeyboardEvent)=>{if(event.key==='Escape')setPortraitOpen(false);};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[portraitOpen]);
  const scrollTo=(id:string)=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});

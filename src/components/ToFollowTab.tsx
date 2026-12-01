@@ -1,4 +1,5 @@
-import React from 'react';
-import { CardsCarousel, CarouselCard } from './CardsCarousel';
-export const TO_FOLLOW_ARTICLES: CarouselCard[] = [];
-export const ToFollowTab: React.FC = () => <section className="w-full min-w-0">{TO_FOLLOW_ARTICLES.length ? <CardsCarousel cards={TO_FOLLOW_ARTICLES} centerControls={true} /> : <div className="bg-white border border-stone-200 rounded-xl p-10 text-center font-serif text-stone-600">Opening extracts and works for future completion will appear here.</div>}</section>;
+import React,{useState} from 'react';
+import {CardsCarousel,CarouselCard} from './CardsCarousel';
+const CompactSamplePost=React.lazy(()=>import('./CompactSamplePost').then(module=>({default:module.CompactSamplePost})));
+export const TO_FOLLOW_ARTICLES:CarouselCard[]=[{id:'brandts-buys',name:'Jan Brandts Buys',dates:'1868–1933',image:import.meta.env.BASE_URL+'assets/brandts-buys-portrait.webp',quote:'',notableWork:'Meeressang (1895)',category:'to-follow',tags:['Jan Brandts Buys','Meeressang']}];
+export function ToFollowTab(){const [open,setOpen]=useState(false);const back=()=>{setOpen(false);window.scrollTo({top:document.getElementById('site-hero')?.offsetHeight??0,behavior:'smooth'});};if(open)return <CompactSamplePost name="Jan Brandts Buys" dates="1868–1933" work="Meeressang" workDate="1895" videoId="HyperLwmB-Q" onBack={back}/>;return <section className="w-full min-w-0"><CardsCarousel cards={TO_FOLLOW_ARTICLES} centerControls showAlphaIndex alphaIndexTitle="Sample Composers (A–Z)" onSelectCard={()=>{setOpen(true);window.scrollTo({top:document.getElementById('site-hero')?.offsetHeight??0,behavior:'smooth'});}}/></section>;}

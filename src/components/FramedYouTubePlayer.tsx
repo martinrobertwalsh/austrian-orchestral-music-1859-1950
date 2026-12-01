@@ -62,7 +62,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   unobscured = false,
 }) => {
   const isSample = aspectClassName.includes('square');
-  useEffect(()=>{const article=player.iframeRef.current?.closest('article');if(!isSample)article?.classList.add('full-recording-layout');return()=>{if(!isSample)article?.classList.remove('full-recording-layout');};},[isSample,player.iframeRef]);
+  useEffect(()=>{const article=player.iframeRef.current?.closest('article');const layout=isSample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[isSample,player.iframeRef]);
   const [thumbQuality, setThumbQuality] = useState<'maxresdefault' | 'hqdefault'>('maxresdefault');
 
   useEffect(() => {
@@ -127,7 +127,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   };
 
   return (
-    <div id={`${iframeId}-container`} className={`${className} ${isSample ? '' : 'full-recording-player'} scroll-mt-20`}>
+    <div id={`${iframeId}-container`} className={`${className} ${isSample ? 'sample-recording-player' : 'full-recording-player'} scroll-mt-20`}>
       <div className={!isSample ? 'bg-white border border-stone-200 rounded p-1' : 'bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]'}>
         {/* 16:9 Video Viewport */}
         <div className={`relative w-full ${isSample ? aspectClassName : 'h-[200px]'} overflow-hidden rounded bg-stone-950 select-none`}>

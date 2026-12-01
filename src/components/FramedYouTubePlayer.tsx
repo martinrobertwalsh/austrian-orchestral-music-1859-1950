@@ -31,6 +31,7 @@ interface FramedYouTubePlayerProps {
   className?: string;
   aspectClassName?: string;
   titleCard?: PlayerTitleCard;
+  unobscured?: boolean;
 }
 
 // Exact bounding boxes around the composer portrait inside each 16:9 YouTube thumbnail
@@ -58,6 +59,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
   className = 'max-w-md mx-auto mt-4',
   aspectClassName = 'aspect-video',
   titleCard,
+  unobscured = false,
 }) => {
   const [thumbQuality, setThumbQuality] = useState<'maxresdefault' | 'hqdefault'>('maxresdefault');
 
@@ -130,17 +132,17 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           <iframe
             ref={player.iframeRef}
             id={iframeId}
-            src={player.iframeSrc}
+            src={unobscured ? player.iframeSrc.replace('controls=0','controls=1') : player.iframeSrc}
             onLoad={player.handleLoad}
             title={title}
-            tabIndex={-1}
+            tabIndex={unobscured ? 0 : -1}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
-            className="absolute left-0 -top-[72px] w-full h-[calc(100%+144px)] border-0 pointer-events-none"
+            className={unobscured ? 'absolute inset-0 w-full h-full min-w-[200px] min-h-[200px] border-0' : 'absolute left-0 -top-[72px] w-full h-[calc(100%+144px)] border-0 pointer-events-none'}
           />
 
           {/* Transparent click-shield (or crisp custom dark-brown title card) while playing */}
-          {!player.isCoverVisible && (
+          {!unobscured && !player.isCoverVisible && (
             <button
               type="button"
               onClick={player.togglePlay}
@@ -153,8 +155,8 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
           )}
 
           {/* Clean Archival Cover whenever unstarted or paused — completely hides YouTube's "More videos" overlay */}
-          {!player.isCoverVisible && <div className="absolute inset-0 z-20 pointer-events-none"><FullRecordingCover title={title} details={titleCard} sample={aspectClassName.includes('square')}/></div>}
-          {player.isCoverVisible && (
+          {!unobscured && !player.isCoverVisible && <div className="absolute inset-0 z-20 pointer-events-none"><FullRecordingCover title={title} details={titleCard} sample={aspectClassName.includes('square')}/></div>}
+          {!unobscured && player.isCoverVisible && (
             <button
               type="button"
               onClick={player.togglePlay}

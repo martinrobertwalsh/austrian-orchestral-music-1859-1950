@@ -54,7 +54,7 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
                 1832–1900
               </p>
               <p className="font-serif italic text-sm sm:text-base text-amber-900/90 mt-1.5 leading-snug">
-                Symphony in F major, Op. 7
+                Symphony in F major
               </p>
             </div>
           </div>
@@ -62,7 +62,7 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
           {/* Opening Paragraph */}
           <div className="mt-4 pt-3.5 border-t border-stone-100 w-full font-serif text-base text-stone-700 leading-relaxed">
             <p>
-              Born in Vienna in 1832, Julius Zellner turned to music in 1851 after technical and commercial training. He worked as a music teacher in Vienna and composed two symphonies, alongside chamber music, piano pieces and songs. Discover his Symphony in F major, Op. 7, with a complete recording and an extract from the score.
+              Born in Vienna in 1832, Julius Zellner turned to music in 1851 after technical and commercial training. He worked as a music teacher in Vienna and composed two symphonies, alongside chamber music, piano pieces and songs. Discover his Symphony in F major, with a complete recording and an extract from the score.
             </p>
           </div>
         </button>

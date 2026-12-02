@@ -19,6 +19,8 @@ export function useDelayedPlayback(controller:PlaybackController):YouTubeWorkPla
  useEffect(()=>{if(starting&&controller.isPlaying&&!controller.isBuffering&&controller.currentTime>startTime.current+2)setStarting(false);},[starting,controller.isPlaying,controller.isBuffering,controller.currentTime]);
  const schedule=useCallback((start:(player:PlaybackController)=>void,seconds?:number)=>{
   cancel();if(latest.current.isPlaying||latest.current.isBuffering)latest.current.pause();pauseOtherAudios(latest.current.iframeRef.current);startTime.current=seconds??latest.current.currentTime;setWaiting(true);setStarting(true);
+  // Phone browsers may reject playback if it is deferred beyond the tap handler.
+  if(typeof window.matchMedia==='function'&&window.matchMedia('(pointer: coarse)').matches){setWaiting(false);start(latest.current);return;}
   timer.current=window.setTimeout(()=>{timer.current=null;setWaiting(false);start(latest.current);},500);
  },[cancel]);
  const play=useCallback(()=>schedule(player=>player.play()),[schedule]);

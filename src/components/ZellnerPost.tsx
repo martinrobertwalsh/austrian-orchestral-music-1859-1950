@@ -1,3 +1,4 @@
+import {CompactRecordingPage} from './CompactRecordingPage';
 import {AudioLoadingLabel} from './AudioLoadingLabel';
 import {HolePunchMargin} from './HolePunchMargin';
 import {ZellnerReview} from './ZellnerReview';
@@ -15,7 +16,7 @@ export function ZellnerPost({onBack}:{onBack:()=>void}) {
  const [portraitOpen,setPortraitOpen] = useState(false);
  useEffect(()=>{if(!portraitOpen)return;const close=(event:KeyboardEvent)=>{if(event.key==='Escape')setPortraitOpen(false);};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[portraitOpen]);
  const scrollTo=(id:string)=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
- return <article id="zellner-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-200 selection:text-stone-900"><div className="max-w-4xl mx-auto">
+ return <CompactRecordingPage><article id="zellner-post" className="w-full bg-[#FAF8F5] text-stone-900 py-12 px-4 sm:px-6 lg:px-8 selection:bg-amber-200 selection:text-stone-900"><div className="max-w-4xl mx-auto">
  <header className="text-left mb-8 pb-6 border-b border-stone-200"><h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-stone-900">Julius Zellner (1832–1900)</h1></header>
  <div className="mt-8 mb-4 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start">
  
@@ -28,7 +29,7 @@ export function ZellnerPost({onBack}:{onBack:()=>void}) {
  <div className="font-serif text-stone-800 text-lg sm:text-xl leading-relaxed space-y-6 my-8 text-left"><div className="flex items-center gap-2.5 pt-2"><h3 className="font-serif italic text-xl sm:text-2xl font-bold text-amber-950 tracking-tight">Some notes in passing ...</h3><span className="inline-flex items-center text-amber-900"><BookOpen className="w-5 h-5"/><PenLine className="w-4 h-4 -ml-1"/></span></div><div className="my-5 relative bg-white border border-stone-300 rounded-md shadow-sm font-serif text-stone-900 text-lg sm:text-xl leading-relaxed pl-12 sm:pl-16 pr-5 sm:pr-7 py-5 sm:py-6 space-y-4 text-left overflow-hidden"><HolePunchMargin/><div aria-hidden="true" className="absolute left-8 sm:left-10 inset-y-0 w-[1.5px] bg-amber-800/40"/><p>The opening score places the music in three-four time. Flutes, oboes, clarinets and bassoons enter with strongly accented rhythmic figures, marked <em>forte</em>.</p><p>The snippet offers a first glimpse of Zellner’s woodwind writing: repeated notes and chords are followed by rising figures and changes of emphasis across the bar.</p><div className="text-center pt-3"><button type="button" onClick={()=>{player.playFromStart();scrollTo('zellner-symphony-player-container');}} className="inline-flex items-center gap-2 text-amber-900 hover:text-amber-950 font-semibold cursor-pointer"><Music className="w-4 h-4"/>Listen to it all</button></div></div></div></section>
  <div className="mt-14 pt-8 border-t border-stone-300 flex flex-wrap items-center justify-center gap-3 text-center"><button type="button" onClick={()=>scrollTo('zellner-post')} className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 rounded-lg font-serif text-sm font-semibold shadow-2xs cursor-pointer"><ArrowUp className="w-4 h-4 text-amber-900"/>Return to top of Julius Zellner post</button><button type="button" onClick={onBack} className="inline-flex items-center gap-2 px-5 py-2.5 bg-stone-900 hover:bg-stone-800 text-stone-100 rounded-lg font-serif text-sm font-semibold shadow-2xs cursor-pointer"><ArrowLeft className="w-4 h-4 text-amber-300"/>Back to Full Works</button></div>
  {portraitOpen&&<div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-xs flex items-center justify-center p-4" onClick={()=>setPortraitOpen(false)}><div role="dialog" aria-modal="true" aria-label="Julius Zellner portrait" className="relative bg-white border-2 border-[#765B37] rounded-lg p-4 max-w-xl" onClick={event=>event.stopPropagation()}><button autoFocus type="button" onClick={()=>setPortraitOpen(false)} aria-label="Close portrait" className="absolute right-3 top-3 bg-white rounded p-1 cursor-pointer"><X className="w-5 h-5"/></button><img src={portrait} alt="Enlarged portrait of Julius Zellner" className="max-h-[80vh] w-auto object-contain"/></div></div>}
- </div></article>;
+ </div></article></CompactRecordingPage>;
 }
 
 

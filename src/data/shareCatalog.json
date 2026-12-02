@@ -1,0 +1,38 @@
+[
+  {
+    "id": "zellner",
+    "name": "Julius Zellner",
+    "dates": "1832–1900",
+    "work": "Symphony in F major",
+    "image": "/austrian-orchestral-music-1859-1950/assets/zellner-portrait.webp",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/austrian-orchestral-music-1859-1950/share/archive/zellner/"
+  },
+  {
+    "id": "pauer",
+    "name": "Ernst Pauer",
+    "dates": "1826–1905",
+    "work": "Symphony No. 1 in C minor (1861)",
+    "image": "/austrian-orchestral-music-1859-1950/assets/pauer-portrait.webp",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/austrian-orchestral-music-1859-1950/share/archive/pauer/"
+  },
+  {
+    "id": "reinhold",
+    "name": "Hugo Reinhold",
+    "dates": "1854–1935",
+    "work": "Symphony in C major (1892) · Concert Overture (1882) · Intermezzo Scherzoso (1882)",
+    "image": "/austrian-orchestral-music-1859-1950/assets/reinhold-portrait.webp",
+    "collection": "archive",
+    "url": "https://martinrobertwalsh.github.io/austrian-orchestral-music-1859-1950/share/archive/reinhold/"
+  },
+  {
+    "id": "brandts-buys",
+    "name": "Jan Brandts Buys",
+    "dates": "1868–1933",
+    "work": "Meeressang (1895)",
+    "image": "/austrian-orchestral-music-1859-1950/assets/brandts-buys-portrait.webp",
+    "collection": "to-follow",
+    "url": "https://martinrobertwalsh.github.io/austrian-orchestral-music-1859-1950/share/to-follow/brandts-buys/"
+  }
+]

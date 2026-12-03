@@ -145,7 +145,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
         if(event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]'))player.togglePlay();
       }} className={!isSample ? 'cursor-pointer bg-white border border-stone-200 rounded p-1' : 'cursor-pointer bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]'}>
         {/* Recording cover and video viewport */}
-        <div className={`recording-video-viewport relative w-full ${unobscured ? 'h-[200px]' : 'h-[120px]'} overflow-hidden rounded bg-stone-950 select-none`}>
+        <div hidden={!unobscured} className={`recording-video-viewport relative w-full ${unobscured ? 'h-[200px]' : 'h-[120px]'} overflow-hidden rounded bg-stone-950 select-none`}>
           <iframe
             ref={player.iframeRef}
             id={iframeId}
@@ -202,7 +202,7 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
         </div>
 
         {/* Custom Archival Transport & Scrub Bar */}
-        <div className="mt-1.5 px-2 py-1.5 bg-[#FAF8F5] border border-stone-200/90 rounded flex items-center gap-2 text-left">
+        <div className={`${unobscured ? 'mt-1.5 ' : ''}px-2 py-1.5 bg-[#FAF8F5] border border-stone-200/90 rounded flex items-center gap-2 text-left`}>
           {/* Play / Pause */}
           <button
             type="button"

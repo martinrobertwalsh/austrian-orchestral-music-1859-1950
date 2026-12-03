@@ -54,7 +54,7 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
                 1832–1900
               </p>
               <p className="font-serif italic text-sm sm:text-base text-amber-900/90 mt-1.5 leading-snug">
-                Symphony in F major
+                Symphony
               </p>
             </div>
           </div>

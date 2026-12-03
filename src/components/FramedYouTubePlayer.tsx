@@ -141,7 +141,9 @@ export const FramedYouTubePlayer: React.FC<FramedYouTubePlayerProps> = ({
       <PlayerHeading title={title} caption={caption}/>
       <AudioLoadingLabel player={player}/>
       {player.playbackError&&<div role="alert" className="mb-2 text-sm text-amber-900">{player.playbackError} <button type="button" onClick={player.play} className="underline font-semibold cursor-pointer">Retry</button></div>}
-      <div className={!isSample ? 'bg-white border border-stone-200 rounded p-1' : 'bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]'}>
+      <div onClick={event=>{
+        if(event.target instanceof Element && !event.target.closest('audio, button, a, input, select, textarea, label, [role="button"], [role="slider"]'))player.togglePlay();
+      }} className={!isSample ? 'cursor-pointer bg-white border border-stone-200 rounded p-1' : 'cursor-pointer bg-white border-[5px] border-[#765B37] rounded-lg p-1 sm:p-1.5 shadow-[0_18px_40px_-4px_rgba(20,18,16,0.58),0_6px_16px_-2px_rgba(20,18,16,0.36)]'}>
         {/* Recording cover and video viewport */}
         <div className={`relative w-full ${unobscured ? 'h-[200px]' : 'h-[120px]'} overflow-hidden rounded bg-stone-950 select-none`}>
           <iframe

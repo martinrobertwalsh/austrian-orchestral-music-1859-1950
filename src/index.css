@@ -622,3 +622,8 @@ button.player-composer-return[aria-label='Composer index']:focus-visible{outline
     font-size: clamp(21px, 6.4vw, 26px);
   }
 }
+
+#reinhold-post .recording-score-snippets + .archive-audio-work-first {
+  border-top: 1px solid #ded4c2;
+  padding-top: 1.25rem;
+}

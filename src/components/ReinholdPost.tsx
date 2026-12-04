@@ -19,6 +19,22 @@ export function ReinholdPost({onBack}:{onBack:()=>void}){
 <button type="button" onClick={()=>intermezzo.togglePlay()} className="audio-work-link mt-3 px-3 py-2 bg-white border border-stone-300 rounded cursor-pointer">Intermezzo Scherzoso</button></div></div>
  <ArchiveAudioPlayer title="Symphony in C major (1892)" src="https://archive.org/download/reinhold-symphony/Reinhold%20Symphony.mp3" audioRef={player.audioRef} id="reinhold-symphony-player-container" showBack/>
  <div className="mt-4 flex flex-wrap items-center justify-start gap-2">{movements.map(movement=><button key={movement.label} type="button" onClick={()=>player.seekWithFade(movement.seconds)} title={'Play '+movement.label} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-50 text-stone-900 border border-stone-300 rounded shadow-sm font-serif text-xs sm:text-sm cursor-pointer"><svg aria-hidden="true" viewBox="0 0 12 14" className="w-2.5 h-3 text-amber-900" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M2 1.5 10 7 2 12.5Z"/></svg>{movement.label}</button>)}</div>
+ <section data-work-about={1} className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">
+  <h3 className="font-serif text-3xl font-semibold leading-tight text-black">Concert Overture (1882)</h3>
+  <p className="text-[#89651f]">Single movement</p>
+  <h4 className="font-semibold text-amber-900">Work notes</h4>
+  <p>Reinhold wrote this independent concert overture in A minor. Albert Gutmann published it in Vienna in 1882 as Op. 32, and a version for piano four hands also appeared. Its title identifies it as an overture for the concert hall.</p>
+  <h4 className="font-semibold text-amber-900">Early performances</h4>
+  <p>A December 1885 programme printed in the <em>Wiesbadener Bade-Blatt</em> lists it as the opening work in a subscription concert of the municipal orchestra, conducted by Louis Lüstner. The programme also included music by Massenet, Schumann and Johann Strauss.</p>
+ </section>
+ <section data-work-about={2} className="space-y-4 font-serif text-lg leading-relaxed sm:text-xl">
+  <h3 className="font-serif text-3xl font-semibold leading-tight text-black">Intermezzo Scherzoso (1882)</h3>
+  <p className="text-[#89651f]">Single movement</p>
+  <h4 className="font-semibold text-amber-900">Work notes</h4>
+  <p>This orchestral scherzo appeared in the 1882 music trade catalogue as Op. 29. Its playful title describes the character of the piece. Reinhold also used the title <em>Intermezzo scherzoso</em> for a separate solo piano work, Op. 14.</p>
+  <h4 className="font-semibold text-amber-900">Early reception</h4>
+  <p>Wilhelm Gericke introduced it at the Gesellschaft concerts in Vienna. Writing on 12 January 1882, Eduard Hanslick found little that was strikingly original, but praised the work's lively character and effective orchestral colour. The Wiener Concertverein programmed it again in January 1903.</p>
+ </section>
  <section className="mt-8"><ArchiveAudioPlayer title="Concert Overture" src="https://archive.org/download/reinhold-concert-overture/Reinhold%20Concert%20Overture.mp3" audioRef={overture.audioRef} id="reinhold-overture-player-container"/></section>
  <section className="mt-8"><ArchiveAudioPlayer title="Intermezzo Scherzoso" src="https://archive.org/download/reinhold-intermezzo-scherzoso/Reinhold%20Intermezzo%20Scherzoso.mp3" audioRef={intermezzo.audioRef} id="reinhold-intermezzo-player-container"/></section>
  <div className="mt-10 pt-6 border-t border-stone-300"><button type="button" onClick={()=>document.getElementById('reinhold-post')?.scrollIntoView({behavior:'smooth'})} className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-stone-300 rounded font-serif cursor-pointer"><ArrowUp className="w-4 h-4"/>Return to top</button></div>

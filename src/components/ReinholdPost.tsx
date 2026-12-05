@@ -34,7 +34,7 @@ export function ReinholdPost({onBack}:{onBack:()=>void}){
   <p className="text-[#89651f]">Single movement</p>
   <h4 className="font-semibold text-amber-900">Work notes</h4>
   <p>This orchestral scherzo appeared in the 1882 music trade catalogue as Op. 29. Its playful title describes the character of the piece. Reinhold also used the title <em>Intermezzo scherzoso</em> for a separate solo piano work, Op. 14.</p>
-  <p className="text-sm text-stone-700">Digital realisation by Martin Robert Walsh.</p>
+  <p className="text-sm text-stone-700">℗ 2022 Martin Robert Walsh — digital realisation.</p>
   <h4 className="font-semibold text-amber-900">Early reception</h4>
   <p>Wilhelm Gericke introduced it at the Gesellschaft concerts in Vienna. Writing on 12 January 1882, Eduard Hanslick found little that was strikingly original, but praised the work's lively character and effective orchestral colour. The Wiener Concertverein programmed it again in January 1903.</p>
  </section>

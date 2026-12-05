@@ -13,7 +13,8 @@ export function ReinholdPost({onBack}:{onBack:()=>void}){
   <p>Hugo Reinhold (1854–1935) was an Austrian composer, pianist and teacher. Born in Vienna, he sang as a boy in the Imperial Court Chapel. He entered the conservatory of the Gesellschaft der Musikfreunde in 1868, where his teachers included Anton Bruckner, Otto Dessoff and Julius Epstein. He graduated with distinction in piano and composition in 1874.</p>
   <p>Reinhold went on to teach piano in Vienna. His output included orchestral music, chamber works and piano pieces. His Symphony dates from his established career, but his orchestral music had already attracted attention when he was a young man. The early Grove dictionary recorded warm audience responses and cited a Viennese critic who admired the delicacy of his writing.</p>
  </div>
- <div className="flex flex-col sm:flex-row items-start gap-8 mb-8"><div data-work-about={0} data-work-movements={["Allegro molto","Tempo di Marcia","Tempo di Menuetto","Rondo: Vivace"]} className="font-serif text-lg sm:text-xl leading-relaxed"><p><strong className="not-italic">Symphony in C major</strong> was first published in 1892.</p><button type="button" onClick={() => { player.togglePlay(); }} className="audio-work-link mt-5 px-3 py-2 bg-white border border-stone-300 rounded cursor-pointer">Symphony in C major</button>
+ <div className="flex flex-col sm:flex-row items-start gap-8 mb-8"><div data-work-about={0} data-work-movements={["Allegro molto","Tempo di Marcia","Tempo di Menuetto","Rondo: Vivace"]} className="font-serif text-lg sm:text-xl leading-relaxed"><p><strong className="not-italic">Symphony in C major</strong> was first published in 1892.</p>
+  <p className="text-sm text-stone-700">Digital realisation by Martin Robert Walsh.</p><button type="button" onClick={() => { player.togglePlay(); }} className="audio-work-link mt-5 px-3 py-2 bg-white border border-stone-300 rounded cursor-pointer">Symphony in C major</button>
 <div data-top-movement-controls="" className="top-movement-controls mt-4 flex flex-wrap items-center justify-start gap-2">{movements.map(movement=><button key={movement.label} type="button" onClick={()=>player.seekWithFade(movement.seconds)} title={'Play '+movement.label} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-amber-50 text-stone-900 border border-stone-300 rounded shadow-sm font-serif text-xs sm:text-sm cursor-pointer"><svg aria-hidden="true" viewBox="0 0 12 14" className="w-2.5 h-3 text-amber-900" fill="none" stroke="currentColor" strokeWidth="1.2"><path d="M2 1.5 10 7 2 12.5Z"/></svg>{movement.label}</button>)}</div>
 <button type="button" onClick={()=>overture.togglePlay()} className="audio-work-link mt-3 px-3 py-2 bg-white border border-stone-300 rounded cursor-pointer">Concert Overture</button>
 <button type="button" onClick={()=>intermezzo.togglePlay()} className="audio-work-link mt-3 px-3 py-2 bg-white border border-stone-300 rounded cursor-pointer">Intermezzo Scherzoso</button></div></div>
@@ -24,6 +25,7 @@ export function ReinholdPost({onBack}:{onBack:()=>void}){
   <p className="text-[#89651f]">Single movement</p>
   <h4 className="font-semibold text-amber-900">Work notes</h4>
   <p>Reinhold wrote this independent concert overture in A minor. Albert Gutmann published it in Vienna in 1882 as Op. 32, and a version for piano four hands also appeared. Its title identifies it as an overture for the concert hall.</p>
+  <p className="text-sm text-stone-700">Digital realisation by Martin Robert Walsh.</p>
   <h4 className="font-semibold text-amber-900">Early performances</h4>
   <p>A December 1885 programme printed in the <em>Wiesbadener Bade-Blatt</em> lists it as the opening work in a subscription concert of the municipal orchestra, conducted by Louis Lüstner. The programme also included music by Massenet, Schumann and Johann Strauss.</p>
  </section>
@@ -32,6 +34,7 @@ export function ReinholdPost({onBack}:{onBack:()=>void}){
   <p className="text-[#89651f]">Single movement</p>
   <h4 className="font-semibold text-amber-900">Work notes</h4>
   <p>This orchestral scherzo appeared in the 1882 music trade catalogue as Op. 29. Its playful title describes the character of the piece. Reinhold also used the title <em>Intermezzo scherzoso</em> for a separate solo piano work, Op. 14.</p>
+  <p className="text-sm text-stone-700">Digital realisation by Martin Robert Walsh.</p>
   <h4 className="font-semibold text-amber-900">Early reception</h4>
   <p>Wilhelm Gericke introduced it at the Gesellschaft concerts in Vienna. Writing on 12 January 1882, Eduard Hanslick found little that was strikingly original, but praised the work's lively character and effective orchestral colour. The Wiener Concertverein programmed it again in January 1903.</p>
  </section>
